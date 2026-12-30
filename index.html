@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview Guides</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+    a { display: block; padding: 14px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; text-decoration: none; color: #0969da; }
+    a:hover { background: #f3f6fa; }
+  </style>
+</head>
+<body>
+  <h1>Interview Guides</h1>
+  <div id="list">Loading...</div>
+
+  <script>
+    const owner = location.hostname.split('.')[0];
+    const repo = location.pathname.split('/')[1] || location.hostname;
+    const list = document.getElementById('list');
+
+    fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`)
+      .then(res => res.json())
+      .then(files => {
+        list.textContent = '';
+        files
+          .filter(f => f.name.endsWith('.html') && f.name !== 'index.html')
+          .forEach(f => {
+            const link = document.createElement('a');
+            link.href = encodeURIComponent(f.name);
+            link.textContent = f.name.replace('.html', '').replaceAll('_', ':');
+            list.appendChild(link);
+          });
+      })
+      .catch(() => list.textContent = 'Could not load the list. Please refresh.');
+  </script>
+</body>
+</html>
